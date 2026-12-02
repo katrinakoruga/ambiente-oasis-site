@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/work", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/#villas", "permanent": true },
+    { "source": "/exterior", "destination": "/#gallery", "permanent": true },
+    { "source": "/interior", "destination": "/#gallery", "permanent": true },
+    { "source": "/main-unit", "destination": "/#villas", "permanent": true },
+    { "source": "/flex-unit", "destination": "/#villas", "permanent": true },
+    { "source": "/contact", "destination": "/#book", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

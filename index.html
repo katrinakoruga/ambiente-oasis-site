@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiente Oasis · Private 5-Bedroom Villa with Pool in Bucerías, Mexico</title>
+<meta name="description" content="Ambiente Oasis is a private five-bedroom, five-bath vacation home with a pool on a golf course in Bucerías, minutes from Puerto Vallarta. Sleeps up to 9. Book the Main Unit, Flex Unit, or the whole home.">
+<meta property="og:title" content="Ambiente Oasis · Bucerías, Mexico">
+<meta property="og:description" content="Private pool, golf course views, 5 bedrooms with private baths, Starlink WiFi. Minutes from Puerto Vallarta.">
+<meta property="og:image" content="images/exterior-pool-view.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ================= EDIT THESE ================= */
+/* Booking links + inquiry email live in the CONFIG block in the <script> at the bottom. */
+:root{
+  --sand:#f4eee4; --sand-2:#ebe2d3; --ink:#2a2620; --muted:#6f665a;
+  --palm:#2f4a3a; --palm-2:#3d5e4a; --terracotta:#b8673f; --line:rgba(42,38,32,.14);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--sand);color:var(--ink);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(38px,5vw,60px);margin:14px 0 18px}
+h3{font-size:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font:500 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.25s}
+.btn-solid{background:var(--palm);color:#fff}.btn-solid:hover{background:var(--palm-2)}
+.btn-light{background:#fff;color:var(--ink)}.btn-light:hover{background:var(--sand)}
+.btn-line{border-color:currentColor;background:transparent}.btn-line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font:600 26px/1 var(--serif);letter-spacing:.02em;text-decoration:none;color:#fff;transition:.3s}
+.logo span{font-style:italic;font-weight:500}
+.links{display:flex;gap:30px;align-items:center}
+.links a{font:400 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#fff;opacity:.92}
+.links .btn{padding:12px 20px;font-size:12px}
+.dd{position:relative}
+.dd-top span{font-size:10px;margin-left:2px}
+.dd-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:22px;display:none;}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}
+.dd.closed .dd-menu{display:none}
+.dd-menu::before{content:"";position:absolute;inset:22px 0 0;background:var(--sand);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.14);z-index:-1}
+.dd-col{display:flex;flex-direction:column;gap:2px;padding:20px 22px;min-width:250px}
+.dd-col+.dd-col{border-left:1px solid var(--line)}
+.dd-menu a{color:var(--ink)!important;opacity:1;letter-spacing:.02em;text-transform:none;font-size:15px;padding:8px 0;white-space:nowrap}
+.dd-menu a:hover{color:var(--terracotta)!important}
+.dd-menu a.dd-head{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)!important;padding-bottom:10px}
+nav.scrolled{background:rgba(244,238,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.scrolled .logo,nav.scrolled .links a:not(.btn){color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+nav.scrolled .menu-btn{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,18,.5) 0%,rgba(20,24,18,.1) 22%,rgba(20,24,18,.35) 50%,rgba(20,24,18,.78) 100%),linear-gradient(90deg,rgba(20,24,18,.45) 0%,rgba(20,24,18,0) 65%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:9vh;width:100%}
+.hero .eyebrow{color:#f3d9c2}
+.hero h1{font-size:clamp(52px,9vw,118px);margin:18px 0 18px;max-width:900px}
+.hero h1 em{font-style:italic}
+.hero p{font-size:19px;max-width:560px;opacity:.95;margin-bottom:32px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn-line{color:#fff}.hero .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* facts */
+.facts{border-bottom:1px solid var(--line);background:var(--sand)}
+.facts .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.fact{padding:30px 10px;text-align:center;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font:500 40px/1 var(--serif)}
+.fact span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+section{padding:120px 0}
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.intro p{color:var(--muted);margin-bottom:16px;font-size:18px}
+.intro-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.intro-imgs img{border-radius:4px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.intro-imgs img:last-child{margin-top:60px}
+
+/* units */
+.units{background:var(--palm);color:#f4eee4}
+.units .eyebrow{color:#e0b18f}
+.units .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.units .head p{max-width:440px;opacity:.8}
+.unit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.unit{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.unit img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.slider{position:relative;aspect-ratio:4/5;background:#e9e2d5}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;margin:0;position:relative}
+.track img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.track img.contain{object-fit:contain}
+.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 30px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.slider button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);font:300 30px/1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;padding-bottom:4px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.slider button:hover{background:#fff}
+.sl-prev{left:12px}.sl-next{right:12px}
+.slider button:disabled{opacity:.35;cursor:default}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.dots span{width:6px;height:6px;flex:none;border-radius:50%;background:rgba(255,255,255,.5)}
+.dots span.on{background:#fff}
+.unit .body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.unit .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e0b18f;margin-bottom:8px}
+.unit h3{margin-bottom:12px}
+.unit p{opacity:.82;font-size:16px;margin-bottom:18px}
+.unit ul{list-style:none;font-size:15px;margin-bottom:26px;flex:1}
+.unit li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+.unit .btn{align-self:flex-start;background:#f4eee4;color:var(--ink)}
+.unit .btn:hover{background:#fff}
+.unit.feature{border-color:#e0b18f}
+
+/* whole home slider */
+{
+  const sl=document.getElementById('homeSlider'),tr=sl.querySelector('.track'),dots=sl.querySelector('.dots');
+  const pv=sl.querySelector('.sl-prev'),nx=sl.querySelector('.sl-next');
+  tr.innerHTML=HOME_SLIDES.map((p,i)=>`<figure><img src="${IMG(p[0])}" alt="${p[1]}" ${p[2]?'class="contain"':''} ${i?'loading="lazy"':''}><figcaption>${p[1]}</figcaption></figure>`).join('');
+  dots.innerHTML=HOME_SLIDES.map(()=>'<span></span>').join('');
+  const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  const go=i=>{i=Math.max(0,Math.min(HOME_SLIDES.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
+  const upd=()=>{const i=cur();[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=i===0;nx.disabled=i===HOME_SLIDES.length-1};
+  pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+  upd();
+}
+
+/* gallery */
+.gallery .head{text-align:center;margin-bottom:34px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:38px}
+.filters button{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font:400 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{columns:4 240px;column-gap:14px}
+.grid figure{break-inside:avoid;margin-bottom:14px;cursor:zoom-in;position:relative;overflow:hidden;border-radius:4px}
+.grid img{width:100%;transition:transform .6s}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transition:.3s}
+.grid figure:hover figcaption{opacity:1}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(18,18,16,.95);z-index:100;display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain}
+.lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#ddd;font-size:14px;letter-spacing:.05em}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:300 44px/1 var(--sans);cursor:pointer;padding:16px;opacity:.8}
+.lb button:hover{opacity:1}
+.lb .x{top:10px;right:16px;font-size:36px}.lb .prev{left:10px}.lb .next{right:10px}
+
+/* amenities */
+.rooms{background:var(--sand)}
+.rooms .head{text-align:center;margin-bottom:56px}
+.rooms .head p{color:var(--muted);font-size:18px}
+.unit-block{margin-bottom:64px}.unit-block:last-child{margin-bottom:0}
+.unit-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+.unit-head h3{font-size:36px}
+.unit-head span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.room-cta{grid-column:span 2}
+.room{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.room .body{padding:22px 22px 24px}
+.room .num{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);margin-bottom:6px}
+.room h4{font:500 25px/1.1 var(--serif);margin-bottom:12px}
+.room ul{list-style:none;font-size:15px;color:var(--muted)}
+.room li{padding:7px 0;border-top:1px solid var(--line)}
+.room-cta{background:var(--palm);color:#f4eee4;border-radius:6px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.room-cta h4{font:500 30px/1.15 var(--serif)}
+.room-cta p{opacity:.8;font-size:16px}
+.room-cta .btn{align-self:flex-start;background:#f4eee4;color:var(--ink)}
+.ext{background:var(--sand-2)}
+.ext .head{text-align:center;margin-bottom:44px}
+.ext .head p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto}
+.ext figure{position:relative;margin:0;overflow:hidden;border-radius:6px;cursor:zoom-in}
+.ext figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ext figure:hover img{transform:scale(1.03)}
+.ext figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ext-lead{aspect-ratio:16/8;margin-bottom:18px!important}
+.ext-lead img{object-position:center 45%}
+.ext-lead figcaption{font:500 24px/1.2 var(--serif);padding:60px 26px 22px}
+.ext-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ext-grid figure{aspect-ratio:4/5}
+.amen{background:var(--sand-2)}
+.amen .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
+.amen-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.amen-list div{padding:20px 0;border-top:1px solid var(--line)}
+.amen-list b{display:block;font:500 22px/1.2 var(--serif);margin-bottom:4px}
+.amen-list span{font-size:15px;color:var(--muted)}
+
+/* location */
+.loc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.loc img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.loc p{color:var(--muted);font-size:18px;margin-bottom:16px}
+.loc ul{list-style:none;margin-top:26px}
+.loc li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}
+.loc li::before{content:"✦";color:var(--terracotta);font-size:12px;padding-top:5px}
+
+/* booking */
+.book{background:var(--ink);color:#f4eee4}
+.book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px 80px}
+.book .eyebrow{color:#e0b18f}
+.book p.lead{opacity:.78;margin-bottom:30px}
+.why{list-style:none;margin-bottom:38px}
+.why li{padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16px}
+.pricing{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:40px}
+.pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 40px;flex-wrap:wrap;margin-bottom:24px}
+.pricing-head h3{font-size:34px}
+.pricing-head p{max-width:520px;opacity:.75;font-size:15px}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.price{border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:4px}
+.price.feature{border-color:#e0b18f;background:rgba(224,177,143,.08)}
+.price .who{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e0b18f;margin-bottom:6px}
+.price .direct{font:500 40px/1 var(--serif);white-space:nowrap}
+.price .direct small{font:300 15px var(--sans);opacity:.7;margin-left:4px}
+.price .lbl{font-size:13px;opacity:.7;margin-bottom:10px}
+.price .air{font-size:14px;opacity:.65;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);margin-top:auto}
+.price .air s{opacity:.9}
+.price .save{font-size:13px;color:#e0b18f}
+.price-note{font-size:13px;opacity:.55;margin-top:16px}
+.platforms{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:34px;border-top:1px solid rgba(255,255,255,.12)}
+.platforms .note{grid-column:1/-1}
+.deal{display:inline-flex;align-items:baseline;gap:12px;flex-wrap:wrap;background:#e0b18f;color:var(--ink);padding:14px 20px;border-radius:6px;margin-bottom:22px}
+.deal b{font:600 28px/1 var(--serif)}.deal span{font-size:15px}
+.platforms .note{font-size:14px;opacity:.6;margin-bottom:4px}
+.platforms a{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border:1px solid rgba(255,255,255,.2);border-radius:6px;text-decoration:none;transition:.2s}
+.platforms a:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
+.platforms a b{font-weight:500}
+form{background:var(--sand);color:var(--ink);padding:42px;border-radius:8px}
+form h3{margin-bottom:6px}
+form .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:4px;font:400 16px var(--sans);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--palm);outline-offset:-1px}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.form-msg{margin-top:16px;font-size:15px;display:none}
+.form-msg.ok{display:block;color:var(--palm)}.form-msg.err{display:block;color:#a33}
+.hp{position:absolute;left:-9999px}
+
+footer{background:#1e1b17;color:#a9a090;padding:50px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#f4eee4;font-size:22px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  section{padding:84px 0}
+  .intro .wrap,.amen .wrap,.loc .wrap,.book .wrap{grid-template-columns:1fr;gap:48px}
+  .unit-grid{grid-template-columns:1fr}
+  .room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts .wrap{grid-template-columns:repeat(3,1fr)}
+  .fact:nth-child(3n){border-right:0}
+  .fact:nth-child(n+4){border-top:1px solid var(--line)}
+  .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--sand);padding:24px;gap:22px;border-bottom:1px solid var(--line)}
+  .links{align-items:flex-start}
+  .links.open{display:flex;max-height:calc(100svh - 76px);overflow-y:auto}
+  .dd-menu{position:static;transform:none;display:flex;flex-direction:column;padding:6px 0 0 14px}
+  .dd-menu::before{display:none}
+  .dd-col{padding:8px 0;min-width:0}
+  .dd-col+.dd-col{border-left:0}
+  .dd-top span{display:none}
+  .links a:not(.btn){color:var(--ink)!important}
+  .menu-btn{display:block}
+}
+@media (max-width:760px){.platforms{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .row{grid-template-columns:1fr;gap:0}
+  form{padding:28px 22px}
+  .amen-list{grid-template-columns:1fr}
+  .room-grid{grid-template-columns:1fr}
+  .room-cta{grid-column:auto}
+  .ext-grid{grid-template-columns:1fr 1fr}
+  .ext-lead{aspect-ratio:4/5}
+  .facts .wrap{grid-template-columns:repeat(2,1fr)}
+  .fact{border-right:1px solid var(--line)!important}
+  .fact:nth-child(2n){border-right:0!important}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Ambiente <span>Oasis</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+    <div class="links" id="links">
+      <div class="dd">
+        <a href="#villas" class="dd-top">The Villas <span aria-hidden="true">▾</span></a>
+        <div class="dd-menu">
+          <div class="dd-col">
+            <a href="#main-unit" class="dd-head">Main Unit</a>
+            <a href="#main-kitchen-living">Kitchen &amp; living</a>
+            <a href="#main-bed-1">Bedroom 1 · Master suite</a>
+            <a href="#main-bed-2">Bedroom 2 · Queen room</a>
+            <a href="#main-bed-3">Bedroom 3 · Twin room</a>
+          </div>
+          <div class="dd-col">
+            <a href="#flex-unit" class="dd-head">Flex Unit</a>
+            <a href="#flex-bed-1">Bedroom 1 · Ground-floor studio</a>
+            <a href="#flex-bed-2">Bedroom 2 · 2nd-floor loft</a>
+          </div>
+        </div>
+      </div>
+      <a href="#exterior">Exterior</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+      <a href="#book" class="btn btn-solid">Book direct · 10% off</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img data-img="exterior-pool-view" alt="Private pool and cabana overlooking the golf course and mountains" fetchpriority="high">
+  <div class="wrap">
+    <div class="eyebrow">Bucerías · Riviera Nayarit · Mexico</div>
+    <h1>Your private <em>oasis</em> on the golf course</h1>
+    <p>A five-bedroom retreat with a private pool, lush native gardens and birdsong all day — just minutes from Puerto Vallarta.</p>
+    <div class="ctas">
+      <a href="#book" class="btn btn-light">Book direct &amp; save 10%</a>
+      <a href="#gallery" class="btn btn-line">View the home</a>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b>5</b><span>Bedrooms</span></div>
+    <div class="fact"><b>5</b><span>Private baths</span></div>
+    <div class="fact"><b>9</b><span>Guests max</span></div>
+    <div class="fact"><b>2</b><span>Villas</span></div>
+    <div class="fact"><b>1</b><span>Private pool</span></div>
+    <div class="fact"><b>1</b><span>Oasis</span></div>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Welcome</div>
+      <h2>Where modern comfort meets nature</h2>
+      <p>Ambiente Oasis sits within a serene, green pocket of a golf course in Bucerías, surrounded by native plants, wildlife and an extraordinary variety of birds. It's a paradise for nature lovers — and an easy base for the beaches, restaurants and energy of the Puerto Vallarta area.</p>
+      <p>Every bedroom has its own private bathroom. Days revolve around the private pool, shaded lounge areas and outdoor seating, while Starlink WiFi and fully stocked kitchens make longer stays effortless — whether it's a family getaway, a work retreat or a quiet escape.</p>
+    </div>
+    <div class="intro-imgs reveal">
+      <img data-img="exterior-pool-entry" alt="Pool and Main Unit entrance" loading="lazy">
+      <img data-img="exterior-back" alt="Back patios of the duplex" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="units" id="villas">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">The Villas</div>
+        <h2>Two villas, one oasis</h2>
+      </div>
+      <p>Take the whole home for your group, or book the Main Unit or the Flex Unit on its own. The Flex Unit connects seamlessly to the main house.</p>
+    </div>
+    <div class="unit-grid">
+      <article class="unit feature reveal">
+        <div class="slider" id="homeSlider" tabindex="0" aria-roledescription="carousel" aria-label="Whole home photos">
+          <div class="track"></div>
+          <button class="sl-prev" aria-label="Previous photo">‹</button>
+          <button class="sl-next" aria-label="Next photo">›</button>
+          <div class="dots"></div>
+        </div>
+        <div class="body">
+          <div class="tag">5 bedrooms · up to 9 guests</div>
+          <h3>The Whole Home</h3>
+          <p>Both villas together — ideal for families, friend groups and retreats who want space and privacy.</p>
+          <ul>
+            <li>Five bedrooms, each with a private bath</li>
+            <li>Two full kitchens</li>
+            <li>Private pool &amp; outdoor lounges</li>
+            <li>Starlink WiFi throughout</li>
+            <li>Dedicated work area in the Flex loft</li>
+          </ul>
+          <a href="#book" class="btn" data-unit="Whole Home (Main + Flex)">Request the whole home</a>
+        </div>
+      </article>
+      <article class="unit reveal">
+        <div class="slider" id="mainSlider" tabindex="0" aria-roledescription="carousel" aria-label="Main Unit photos">
+          <div class="track"></div>
+          <button class="sl-prev" aria-label="Previous photo">‹</button>
+          <button class="sl-next" aria-label="Next photo">›</button>
+          <div class="dots"></div>
+        </div>
+        <div class="body">
+          <div class="tag">3 bedrooms · 4 full baths</div>
+          <h3>Main Unit</h3>
+          <p>A refined yet cozy villa that opens onto the pool, lounge areas and golf-course views.</p>
+          <ul>
+            <li>Master suite with en-suite bath</li>
+            <li>Queen bedroom with private bath</li>
+            <li>Twin bedroom with en-suite bath</li>
+            <li>Full kitchen, living &amp; dining, laundry room</li>
+            <li>Front yard, back yard &amp; pool</li>
+          </ul>
+          <a href="#book" class="btn" data-unit="Main Unit">Request the Main Unit</a>
+        </div>
+      </article>
+      <article class="unit reveal">
+        <div class="slider" id="flexSlider" tabindex="0" aria-roledescription="carousel" aria-label="Flex Unit photos">
+          <div class="track"></div>
+          <button class="sl-prev" aria-label="Previous photo">‹</button>
+          <button class="sl-next" aria-label="Next photo">›</button>
+          <div class="dots"></div>
+        </div>
+        <div class="body">
+          <div class="tag">2 levels · 2 beds · 2 baths</div>
+          <h3>Flex Unit</h3>
+          <p>A versatile two-story villa that works as a standalone stay — perfect for remote work or an extended visit.</p>
+          <ul>
+            <li>Semi-accessible ground-floor studio</li>
+            <li>Accessible shower in the ground-floor bath</li>
+            <li>Loft with queen bed, bath &amp; office area</li>
+            <li>Full kitchen &amp; dining area</li>
+            <li>Private outdoor areas</li>
+          </ul>
+          <a href="#book" class="btn" data-unit="Flex Unit">Request the Flex Unit</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Room by room</div>
+      <h2>Inside the villas</h2>
+      <p>Explore every space, from the Main Unit's open kitchen to each bedroom and its private bathroom.</p>
+    </div>
+    <div class="unit-block" id="main-unit">
+      <div class="unit-head"><h3>Main Unit</h3><span>3 bedrooms · 4 full baths · up to 6 guests</span></div>
+      <div class="room-grid" id="mainRooms"></div>
+    </div>
+    <div class="unit-block" id="flex-unit">
+      <div class="unit-head"><h3>Flex Unit</h3><span>2 bedrooms · 2 baths · up to 3 guests</span></div>
+      <div class="room-grid" id="flexRooms"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ext" id="exterior">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Exterior</div>
+      <h2>Pool, gardens and the duplex</h2>
+      <p>A private pool and cabana surrounded by palms, with the golf course and the Sierra Madre beyond.</p>
+    </div>
+    <figure class="ext-lead reveal" data-x="0">
+      <img data-img="exterior-pool-view" alt="Private pool and cabana overlooking the golf course and mountains" loading="lazy">
+      <figcaption>Private pool overlooking the golf course</figcaption>
+    </figure>
+    <div class="ext-grid" id="extGrid"></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Gallery</div>
+      <h2>Take a look around</h2>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="outdoor">Pool &amp; Gardens</button>
+      <button data-f="main">Main Unit</button>
+      <button data-f="flex">Flex Unit</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous photo">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Next photo">›</button>
+  <div class="cap"></div>
+</div>
+
+<section class="amen" id="amenities">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Amenities</div>
+      <h2>Everything for an easy stay</h2>
+    </div>
+    <div class="amen-list reveal">
+      <div><b>Private pool</b><span>With lounge areas and outdoor seating</span></div>
+      <div><b>Golf course views</b><span>Green, peaceful and full of birdlife</span></div>
+      <div><b>Starlink WiFi</b><span>Fast and reliable for remote work</span></div>
+      <div><b>Two full kitchens</b><span>Fully stocked in both villas</span></div>
+      <div><b>Private bathrooms</b><span>Every bedroom has its own</span></div>
+      <div><b>Laundry room</b><span>In the Main Unit</span></div>
+      <div><b>Work-ready loft</b><span>Dedicated office area in the Flex Unit</span></div>
+      <div><b>Accessible studio</b><span>Semi-accessible ground floor with accessible shower</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <img data-img="exterior-pool-front" alt="Pool, palms and the front entrance" loading="lazy" class="reveal">
+    <div class="reveal">
+      <div class="eyebrow">Location</div>
+      <h2>Bucerías, minutes from Puerto Vallarta</h2>
+      <p>Set on a lush golf course with views toward the village and the Sierra Madre mountains, Ambiente Oasis gives you the calm of nature with the whole Bay of Banderas within easy reach.</p>
+      <ul>
+        <li>Native gardens, wildlife and outstanding birdwatching right outside</li>
+        <li>Bucerías beaches, restaurants and art walks nearby</li>
+        <li>Easy access to Puerto Vallarta's beaches, dining and attractions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Request to Book</div>
+      <h2>Plan your stay</h2>
+      <div class="deal"><b>Save 10%</b><span>when you book direct through our website</span></div>
+      <p class="lead">Send your dates and we'll reply personally with availability and your direct-booking rate.</p>
+      <ul class="why">
+        <li>10% off when you book direct, plus no platform service fees</li>
+        <li>Rent the Main Unit, the Flex Unit, or the whole home</li>
+        <li>Questions about the home or the area? Just ask in your message</li>
+      </ul>
+    </div>
+    <form id="bookForm" class="reveal" novalidate>
+      <h3>Booking inquiry</h3>
+      <p class="sub">Book direct and save 10%. We usually reply within 1–2 days.</p>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Check-in<input name="check_in" type="date" required></label>
+        <label>Check-out<input name="check_out" type="date" required></label>
+      </div>
+      <div class="row">
+        <label>Which villa?
+          <select name="unit" id="unitSel" required>
+            <option value="">Select…</option>
+            <option>Whole Home (Main + Flex)</option>
+            <option>Main Unit</option>
+            <option>Flex Unit</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Guests<input name="guests" type="number" min="1" max="9" required></label>
+      </div>
+      <label>Message<textarea name="message" placeholder="Tell us about your trip — occasion, arrival time, questions…"></textarea></label>
+      <button class="btn btn-solid" type="submit">Send inquiry</button>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+    <div class="pricing reveal" id="pricing">
+      <div class="pricing-head">
+        <h3>Nightly rates</h3>
+        <p>Book direct and pay 10% less than our Airbnb rate. Rates vary by season and availability, so we'll confirm your exact quote by email.</p>
+      </div>
+      <div class="price-grid" id="priceGrid"></div>
+      <p class="price-note">Airbnb rates shown are typical nightly prices on our listings, in USD. Stays of 7+ nights get a weekly discount; ask us for a long-stay quote.</p>
+    </div>
+    <div class="platforms" id="platforms">
+        <div class="note">Prefer to book on a platform instead? We're also listed here (standard platform rates and fees apply):</div>
+        <a id="airbnbMainLink" href="#" target="_blank" rel="noopener"><b>Airbnb · Main Unit</b><span>3 bedrooms →</span></a>
+        <a id="airbnbFlexLink" href="#" target="_blank" rel="noopener"><b>Airbnb · Flex Unit</b><span>2-bedroom loft →</span></a>
+        <a id="bookingLink" href="#" target="_blank" rel="noopener"><b>Booking.com</b><span>View listing →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo" style="text-decoration:none">Ambiente <span style="font-style:italic">Oasis</span></a>
+    <div>Bucerías, Nayarit, Mexico · <a href="#book">Request to Book</a></div>
+    <div>© <span id="yr"></span> Ambiente Oasis</div>
+  </div>
+</footer>
+
+<script>
+/* ================= CONFIG — edit these ================= */
+const CONFIG = {
+  inquiryEmail: "ambienteoasis@gmail.com",   // booking inquiries are sent here
+  ccEmails: "kkoruga19@yahoo.com,katrinakoruga@gmail.com",   // and copied to these (comma-separated)
+  airbnbMainUrl: "https://www.airbnb.com/rooms/1417234109208685804",   // Airbnb: Main Unit (3BR)
+  airbnbFlexUrl: "https://www.airbnb.com/rooms/1512054210529890913",   // Airbnb: Flex Unit (2BR loft)
+  bookingUrl:    "https://www.booking.com/hotel/mx/ambiente-oasis-bucerias.html",  // Booking.com
+  directDiscount: 0.10,   // 10% off for booking direct
+  /* Typical Airbnb nightly rates in USD: [low, high]. Update these when your Airbnb pricing changes. */
+  rates: {
+    whole: [551, 588],
+    main:  [387, 424],
+    flex:  [164, 164]
+  }
+};
+/* Photos that exist in the images/ folder. Add a line here for each new photo:
+   [file name without .jpg, gallery group ("outdoor" | "main" | "flex"), caption] */
+const PHOTOS = [
+  ["exterior-pool-view","outdoor","Pool and cabana overlooking the golf course and mountains"],
+  ["exterior-front","outdoor","Front of the duplex with the Main and Flex entrances"],
+  ["exterior-pool-front","outdoor","Pool and front entrance"],
+  ["exterior-pool-entry","outdoor","Pool, sun loungers and the Main Unit entrance"],
+  ["exterior-back","outdoor","Back of the duplex with private patios"],
+  ["exterior-garden-path","outdoor","Garden path to the pool and cabana"],
+  ["main-kitchen","main","Main Unit · Kitchen with island seating"],
+  ["main-kitchen-stairs","main","Main Unit · Open kitchen and floating staircase"],
+  ["main-living-dining","main","Main Unit · Living and dining area"],
+  ["main-living","main","Main Unit · Living room with garden view"],
+  ["main-master","main","Main Unit · Master suite with vanity desk"],
+  ["main-master-2","main","Main Unit · Master suite seating area"],
+  ["main-master-bath","main","Main Unit · Master en-suite bathroom"],
+  ["main-queen-bedroom","main","Main Unit · Queen bedroom"],
+  ["main-queen-bath","main","Main Unit · Queen bedroom bathroom with walk-in shower"],
+  ["main-twin-bedroom","main","Main Unit · Twin bedroom, 3rd floor"],
+  ["main-twin-bedroom-view","main","Main Unit · Twin bedroom seating nook with garden views"],
+  ["main-twin-bath","main","Main Unit · Twin bedroom en-suite bathroom"],
+  ["main-laundry","main","Main Unit · Laundry room"],
+  ["flex-entry","flex","Flex Unit · Private entrance"],
+  ["flex-studio","flex","Flex Unit · 1st-floor studio with daybed and bistro table"],
+  ["flex-studio-daybed","flex","Flex Unit · Studio daybed (twin)"],
+  ["flex-kitchen","flex","Flex Unit · Full kitchen"],
+  ["flex-studio-bath","flex","Flex Unit · 1st-floor accessible bathroom with walk-in shower"],
+  ["flex-loft-bedroom","flex","Flex Unit · 2nd-floor queen bedroom with balcony"],
+  ["flex-loft-bath","flex","Flex Unit · 2nd-floor bathroom with walk-in shower"],
+  ["flex-loft-bath-vanity","flex","Flex Unit · 2nd-floor bathroom vanity with garden window"],
+  ["flex-loft-office","flex","Flex Unit · 2nd-floor work nook"]
+];
+/* Whole Home card slider, in order */
+const HOME_SLIDES = [
+  ["exterior-pool-view","Private pool overlooking the golf course"],
+  ["exterior-pool-front","Pool and front entrance"],
+  ["exterior-back","Back patios"],
+  ["exterior-pool-entry","Sun loungers and cabana by the pool"],
+  ["whole-home-diagram","Main and Flex: book one villa privately, or both connected"]
+];
+/* ======================================================= */
+
+const HAVE = new Set([...PHOTOS.map(p=>p[0]),...HOME_SLIDES.map(p=>p[0])]);
+const PH = {exterior:["#9cc3c9","#3f6b5a"],main:["#e7dccb","#b9a585"],flex:["#dfe3d6","#8f9c7f"]};
+function placeholder(n){const [a,b]=PH[n.split("-")[0]]||PH.exterior;
+  const x=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 2000'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><text x='50%' y='52%' text-anchor='middle' font-family='Georgia' font-size='54' fill='rgba(255,255,255,.8)'>photo coming soon</text></svg>`;
+  return "data:image/svg+xml,"+encodeURIComponent(x)}
+const IMG = n => HAVE.has(n) ? "images/"+n+".jpg" : placeholder(n);
+document.querySelectorAll('img[data-img]').forEach(i=>{i.src=IMG(i.dataset.img)});
+
+/* card sliders */
+function makeSlider(id,slides){
+  const sl=document.getElementById(id),tr=sl.querySelector('.track'),dots=sl.querySelector('.dots');
+  const pv=sl.querySelector('.sl-prev'),nx=sl.querySelector('.sl-next');
+  tr.innerHTML=slides.map((p,i)=>`<figure><img src="${IMG(p[0])}" alt="${p[1]}" ${i?'loading="lazy"':''}><figcaption>${p[1]}</figcaption></figure>`).join('');
+  dots.innerHTML=slides.map(()=>'<span></span>').join('');
+  const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
+  const upd=()=>{const i=cur();[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=i===0;nx.disabled=i===slides.length-1};
+  pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+  upd();
+}
+/* room-by-room cards */
+const CAP = Object.fromEntries(PHOTOS.map(p=>[p[0],p[2].replace(/^(Main|Flex) Unit · /,'')]));
+const ROOMS = {
+  mainRooms:[
+    {id:"main-kitchen-living",num:"Shared space",name:"Kitchen & living",details:["Full kitchen with island seating","Open living and dining area","Laundry room","Floating staircase to the bedrooms"],photos:["main-kitchen","main-kitchen-stairs","main-living-dining","main-living","main-laundry"]},
+    {id:"main-bed-1",num:"Bedroom 1",name:"Master suite",details:["En-suite bathroom with walk-in shower","Seating area and vanity desk","Air conditioning and ceiling fan","Built-in wardrobes"],photos:["main-master","main-master-2","main-master-bath"]},
+    {id:"main-bed-2",num:"Bedroom 2",name:"Queen room",details:["Queen bed","Private bathroom with walk-in shower","Air conditioning and ceiling fan"],photos:["main-queen-bedroom","main-queen-bath"]},
+    {id:"main-bed-3",num:"Bedroom 3",name:"Twin room",details:["Two twin beds, 3rd floor","En-suite bathroom","Seating nook with garden views","Air conditioning and ceiling fan"],photos:["main-twin-bedroom","main-twin-bedroom-view","main-twin-bath"]}
+  ],
+  flexRooms:[
+    {id:"flex-bed-1",num:"Bedroom 1",name:"Ground-floor studio",details:["Twin daybed","Semi-accessible, with accessible walk-in shower","Full kitchen and bistro table","Private entrance"],photos:["flex-studio-daybed","flex-studio","flex-kitchen","flex-studio-bath","flex-entry"]},
+    {id:"flex-bed-2",num:"Bedroom 2",name:"2nd-floor loft",details:["Queen bed with balcony","Bathroom with walk-in shower","Work nook with desk"],photos:["flex-loft-bedroom","flex-loft-bath","flex-loft-bath-vanity","flex-loft-office"]}
+  ]
+};
+const sliderHTML=(id,label)=>`<div class="slider" id="${id}" tabindex="0" aria-roledescription="carousel" aria-label="${label}"><div class="track"></div><button class="sl-prev" aria-label="Previous photo">‹</button><button class="sl-next" aria-label="Next photo">›</button><div class="dots"></div></div>`;
+for(const [gid,rooms] of Object.entries(ROOMS)){
+  const g=document.getElementById(gid);
+  g.innerHTML=rooms.map(r=>`<article class="room reveal" id="${r.id}">${sliderHTML(r.id+'-sl',r.num+' photos')}<div class="body"><div class="num">${r.num}</div><h4>${r.name}</h4><ul>${r.details.map(d=>`<li>${d}</li>`).join('')}</ul></div></article>`).join('')
+    + (gid==='flexRooms'?`<div class="room-cta reveal"><h4>Private or connected</h4><p>Book the Flex Unit on its own, or together with the Main Unit for the whole home.</p><a href="#book" class="btn" data-unit="Flex Unit">Request the Flex Unit</a></div>`:'');
+  rooms.forEach(r=>makeSlider(r.id+'-sl',r.photos.filter(n=>HAVE.has(n)).map(n=>[n,CAP[n]||''])));
+}
+
+makeSlider('homeSlider',HOME_SLIDES);
+makeSlider('mainSlider',PHOTOS.filter(p=>p[1]==='main').map(p=>[p[0],p[2].replace('Main Unit · ','')]));
+{const fx=PHOTOS.filter(p=>p[1]==='flex');const lead=fx.filter(p=>p[0]==='flex-loft-bedroom');
+makeSlider('flexSlider',[...lead,...fx.filter(p=>p[0]!=='flex-loft-bedroom')].map(p=>[p[0],p[2].replace('Flex Unit · ','')]));}
+
+/* exterior */
+const EXT = ["exterior-pool-view","exterior-pool-front","exterior-pool-entry","exterior-front","exterior-back","exterior-garden-path","flex-entry"].filter(n=>HAVE.has(n));
+const CAPFULL = Object.fromEntries(PHOTOS.map(p=>[p[0],p[2]]));
+const extList = EXT.map(n=>[n,'outdoor',CAPFULL[n]||'']);
+document.getElementById('extGrid').innerHTML = EXT.slice(1).map((n,i)=>`<figure class="reveal" data-x="${i+1}"><img src="${IMG(n)}" alt="${CAPFULL[n]}" loading="lazy"><figcaption>${CAPFULL[n]}</figcaption></figure>`).join('');
+
+/* gallery */
+const grid=document.getElementById('grid');
+let current=[],galleryList=[];
+function render(f){
+  galleryList=PHOTOS.filter(p=>f==='all'||p[1]===f);
+  if(!galleryList.length){grid.innerHTML='<p style="text-align:center;color:var(--muted)">More photos coming soon.</p>';return}
+  grid.innerHTML=galleryList.map((p,i)=>`<figure data-i="${i}"><img src="${IMG(p[0])}" alt="${p[2]}" loading="lazy"><figcaption>${p[2]}</figcaption></figure>`).join('');
+}
+render('all');
+document.querySelectorAll('#filters button').forEach(b=>{if(b.dataset.f!=='all'&&!PHOTOS.some(p=>p[1]===b.dataset.f))b.remove()});
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  render(b.dataset.f);
+});
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('.cap');let idx=0;
+function show(i){idx=(i+current.length)%current.length;lbImg.src=IMG(current[idx][0]);lbImg.alt=current[idx][2];lbCap.textContent=current[idx][2]+'  ·  '+(idx+1)+' / '+current.length;}
+grid.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;current=galleryList;show(+f.dataset.i);lb.classList.add('open');document.body.style.overflow='hidden'});
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+lb.querySelector('.x').onclick=close;
+lb.querySelector('.prev').onclick=()=>show(idx-1);
+lb.querySelector('.next').onclick=()=>show(idx+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.getElementById('exterior').addEventListener('click',e=>{const f=e.target.closest('figure[data-x]');if(!f)return;current=extList;show(+f.dataset.x);lb.classList.add('open');document.body.style.overflow='hidden'});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
+
+/* nav */
+const nav=document.getElementById('nav'),links=document.getElementById('links');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+document.getElementById('menuBtn').onclick=()=>{links.classList.toggle('open');nav.classList.add('scrolled')};
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');e.target.closest('a').blur();const d=document.querySelector('.dd');d.classList.add('closed');setTimeout(()=>d.classList.remove('closed'),600)}});
+
+/* unit buttons preselect the form */
+document.querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('unitSel').value=b.dataset.unit}));
+
+/* platform links: hide any that aren't set yet */
+[['airbnbMainLink',CONFIG.airbnbMainUrl],['airbnbFlexLink',CONFIG.airbnbFlexUrl],['bookingLink',CONFIG.bookingUrl]].forEach(([id,url])=>{const a=document.getElementById(id);if(url)a.href=url;else a.remove()});
+if(!CONFIG.airbnbMainUrl&&!CONFIG.airbnbFlexUrl&&!CONFIG.bookingUrl)document.getElementById('platforms').remove();
+
+/* pricing */
+{
+  const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const rng=([a,b],f=1)=>a===b?usd(a*f):usd(a*f)+'–'+usd(b*f);
+  const d=1-CONFIG.directDiscount, R=CONFIG.rates;
+  const rows=[["whole","The Whole Home","Up to 9 guests · 5 bedrooms",true],["main","Main Unit","Up to 6 guests · 3 bedrooms"],["flex","Flex Unit","Up to 3 guests · 2 bedrooms"]];
+  document.getElementById('priceGrid').innerHTML=rows.filter(r=>R[r[0]]).map(([k,name,sub,f])=>`<div class="price${f?' feature':''}">
+    <div class="who">${name}</div>
+    <div class="direct">${rng(R[k],d)}<small>/ night</small></div>
+    <div class="lbl">Direct rate · ${sub}</div>
+    <div class="air">Airbnb: <s>${rng(R[k])}</s> / night <span class="save">· save ${Math.round(CONFIG.directDiscount*100)}%</span></div>
+  </div>`).join('');
+}
+
+/* date guards */
+const today=new Date().toISOString().slice(0,10);
+const ci=document.querySelector('[name=check_in]'),co=document.querySelector('[name=check_out]');
+ci.min=today;co.min=today;ci.addEventListener('change',()=>{co.min=ci.value;if(co.value&&co.value<=ci.value)co.value=''});
+
+/* inquiry form → email via FormSubmit */
+const form=document.getElementById('bookForm'),msg=document.getElementById('formMsg');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  msg.className='form-msg';
+  if(!form.checkValidity()){form.reportValidity();return}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+  const data=Object.fromEntries(new FormData(form));
+  data._subject=`Booking inquiry: ${data.unit}, ${data.check_in} → ${data.check_out} (${data.guests} guests)`;
+  data._replyto=data.email;data._cc=CONFIG.ccEmails;data._template='table';data._captcha='false';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.inquiryEmail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false||j.success==='false')throw 0;
+    form.reset();msg.textContent="Thank you! Your request is on its way — we'll reply with availability shortly.";msg.className='form-msg ok';
+  }catch(_){
+    msg.innerHTML=`Something went wrong. Please email us directly at <a href="mailto:${CONFIG.inquiryEmail}">${CONFIG.inquiryEmail}</a>.`;msg.className='form-msg err';
+  }
+  btn.disabled=false;btn.textContent='Send inquiry';
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
