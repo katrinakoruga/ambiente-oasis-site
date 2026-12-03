@@ -546,7 +546,7 @@ footer .logo{color:#f4eee4;font-size:22px}
     <form id="bookForm" class="reveal" novalidate>
       <h3>Booking inquiry</h3>
       <p class="sub">Book direct and save 10%. We usually reply within 1–2 days.</p>
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
       <div class="row">
         <label>Name<input name="name" required autocomplete="name"></label>
         <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -599,8 +599,12 @@ footer .logo{color:#f4eee4;font-size:22px}
 <script>
 /* ================= CONFIG — edit these ================= */
 const CONFIG = {
-  inquiryEmail: "ambienteoasis@gmail.com",   // booking inquiries are sent here
-  ccEmails: "kkoruga19@yahoo.com,katrinakoruga@gmail.com",   // and copied to these (comma-separated)
+  inquiryEmail: "ambienteoasis@gmail.com",   // shown to guests if the form ever fails
+  /* Web3Forms access keys: each key delivers to one inbox. Add a key per inbox. */
+  web3formsKeys: [
+    "17216824-5bee-43f8-be04-c94f385de8ad",   // ambienteoasis@gmail.com
+    "eac7554e-5d46-4bf6-93a8-d56badc6202f"    // kkoruga19@yahoo.com
+  ],
   airbnbMainUrl: "https://www.airbnb.com/rooms/1417234109208685804",   // Airbnb: Main Unit (3BR)
   airbnbFlexUrl: "https://www.airbnb.com/rooms/1512054210529890913",   // Airbnb: Flex Unit (2BR loft)
   bookingUrl:    "https://www.booking.com/hotel/mx/ambiente-oasis-bucerias.html",  // Booking.com
@@ -771,7 +775,7 @@ const today=new Date().toISOString().slice(0,10);
 const ci=document.querySelector('[name=check_in]'),co=document.querySelector('[name=check_out]');
 ci.min=today;co.min=today;ci.addEventListener('change',()=>{co.min=ci.value;if(co.value&&co.value<=ci.value)co.value=''});
 
-/* inquiry form → email via FormSubmit */
+/* inquiry form → email via Web3Forms */
 const form=document.getElementById('bookForm'),msg=document.getElementById('formMsg');
 form.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -779,12 +783,13 @@ form.addEventListener('submit',async e=>{
   if(!form.checkValidity()){form.reportValidity();return}
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
   const data=Object.fromEntries(new FormData(form));
-  data._subject=`Booking inquiry: ${data.unit}, ${data.check_in} → ${data.check_out} (${data.guests} guests)`;
-  data._replyto=data.email;data._cc=CONFIG.ccEmails;data._template='table';data._captcha='false';
+  if(data.botcheck)return;delete data.botcheck;
+  data.from_name='Ambiente Oasis website';data.replyto=data.email;
+  data.subject=`Booking inquiry: ${data.unit}, ${data.check_in} → ${data.check_out} (${data.guests} guests)`;
   try{
-    const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.inquiryEmail,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success===false||j.success==='false')throw 0;
+    const send=key=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,access_key:key})}).then(async r=>{const j=await r.json().catch(()=>({}));return r.ok&&j.success!==false&&j.success!=='false'});
+    const results=await Promise.all(CONFIG.web3formsKeys.map(k=>send(k).catch(()=>false)));
+    if(!results.some(Boolean))throw 0;
     form.reset();msg.textContent="Thank you! Your request is on its way — we'll reply with availability shortly.";msg.className='form-msg ok';
   }catch(_){
     msg.innerHTML=`Something went wrong. Please email us directly at <a href="mailto:${CONFIG.inquiryEmail}">${CONFIG.inquiryEmail}</a>.`;msg.className='form-msg err';
