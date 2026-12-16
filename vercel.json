@@ -1,53 +1,63 @@
 {
-  "buildCommand": "node build.js",
-  "outputDirectory": "out",
-  "cleanUrls": true,
-  "redirects": [
+ "buildCommand": "node build.js",
+ "outputDirectory": "out",
+ "cleanUrls": true,
+ "redirects": [
+  {
+   "source": "/work",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/about",
+   "destination": "/#villas",
+   "permanent": true
+  },
+  {
+   "source": "/exterior",
+   "destination": "/#gallery",
+   "permanent": true
+  },
+  {
+   "source": "/interior",
+   "destination": "/#gallery",
+   "permanent": true
+  },
+  {
+   "source": "/main-unit",
+   "destination": "/#villas",
+   "permanent": true
+  },
+  {
+   "source": "/flex-unit",
+   "destination": "/#villas",
+   "permanent": true
+  },
+  {
+   "source": "/contact",
+   "destination": "/#book",
+   "permanent": true
+  },
+  {
+   "source": "/blog/mexico-destination-wedding-under-18k",
+   "destination": "/blog/mexico-destination-wedding-for-12k",
+   "permanent": true
+  },
+  {
+   "source": "/es/blog/boda-destino-mexico-menos-de-18-mil",
+   "destination": "/es/blog/boda-destino-mexico-por-12-mil",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/images/(.*)",
+   "headers": [
     {
-      "source": "/work",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/about",
-      "destination": "/#villas",
-      "permanent": true
-    },
-    {
-      "source": "/exterior",
-      "destination": "/#gallery",
-      "permanent": true
-    },
-    {
-      "source": "/interior",
-      "destination": "/#gallery",
-      "permanent": true
-    },
-    {
-      "source": "/main-unit",
-      "destination": "/#villas",
-      "permanent": true
-    },
-    {
-      "source": "/flex-unit",
-      "destination": "/#villas",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/#book",
-      "permanent": true
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
     }
-  ],
-  "headers": [
-    {
-      "source": "/images/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
-  ]
+   ]
+  }
+ ]
 }
