@@ -1,0 +1,4 @@
+out/
+node_modules/
+_to_delete*/
+_update*.zip

@@ -1,0 +1,20 @@
+name: Publish scheduled blog posts
+# Every morning this nudges Vercel to rebuild the site,
+# so any post dated today or earlier goes live on its own.
+on:
+  schedule:
+    - cron: "10 7 * * *"   # daily 07:10 UTC (8:10 in Spain in winter)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger a fresh deploy
+        run: |
+          git config user.name "Katrina Koruga"
+          git config user.email "katrinakoruga@gmail.com"
+          git commit --allow-empty -m "Publish scheduled posts $(date -u +%F)"
+          git push
