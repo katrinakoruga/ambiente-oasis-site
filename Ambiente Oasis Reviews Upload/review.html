@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leave a Review · Ambiente Oasis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f4eee4;--sand-2:#ebe2d3;--ink:#2a2620;--muted:#6f665a;--palm:#2f4a3a;--palm-2:#3d5e4a;--terracotta:#b8673f;--line:rgba(42,38,32,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sand);color:var(--ink);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{padding:26px 0;text-align:center}
+.logo{font:600 28px/1 var(--serif);text-decoration:none}.logo span{font-style:italic;font-weight:500}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px 70px}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);text-align:center;margin-top:18px}
+h1{font:500 clamp(38px,8vw,54px)/1.08 var(--serif);text-align:center;margin:14px 0 12px}
+.lede{text-align:center;color:var(--muted);margin-bottom:28px}
+form{background:#fff;border:1px solid var(--line);border-radius:8px;padding:32px 28px}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:4px;font:400 16px var(--sans);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--palm);outline-offset:-1px}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:0}}
+.stars{display:flex;flex-direction:row-reverse;justify-content:center;gap:6px;margin:4px 0 22px}
+.stars input{position:absolute;opacity:0;width:0;height:0}
+.stars label{margin:0;font-size:44px;line-height:1;letter-spacing:0;color:#d9cdb9;cursor:pointer;transition:.15s}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#e09a3a}
+.stars input:focus-visible+label{outline:2px solid var(--palm);border-radius:4px}
+.rate-t{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.consent{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px}
+.consent input{width:auto;margin-top:5px}
+.btn{display:flex;width:100%;justify-content:center;padding:16px 28px;border-radius:999px;background:var(--palm);color:#fff;font:500 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:0;cursor:pointer}
+.btn:hover{background:var(--palm-2)}.btn:disabled{opacity:.6}
+.msg{margin-top:16px;font-size:16px;display:none;text-align:center}
+.msg.ok{display:block;color:var(--palm)}.msg.err{display:block;color:#a33}
+.hp{position:absolute;left:-9999px}
+.back{text-align:center;margin-top:26px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="/">Ambiente <span>Oasis</span></a></div>
+<main class="wrap">
+  <div class="eyebrow">Guest reviews</div>
+  <h1>How was your stay?</h1>
+  <p class="lede">Your review helps other travelers find us and means a lot to our family. It takes one minute.</p>
+  <form id="rvForm" novalidate>
+    <div class="rate-t">Your rating</div>
+    <div class="stars" role="radiogroup" aria-label="Rating">
+      <input type="radio" name="rating" id="s5" value="5" checked><label for="s5" title="5 stars">&#9733;</label>
+      <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">&#9733;</label>
+      <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">&#9733;</label>
+      <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">&#9733;</label>
+      <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">&#9733;</label>
+    </div>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <div class="row">
+      <label>First name<input name="name" required autocomplete="given-name"></label>
+      <label>City (optional)<input name="city" autocomplete="address-level2"></label>
+    </div>
+    <div class="row">
+      <label>Where did you stay?
+        <select name="unit" required>
+          <option value="">Select…</option>
+          <option>Whole Home (Main + Flex)</option>
+          <option>Main Unit</option>
+          <option>Flex Unit</option>
+          <option>Studio</option>
+        </select>
+      </label>
+      <label>Month of stay<input name="stay_month" type="month" required></label>
+    </div>
+    <label>Email (not published)<input name="email" type="email" required autocomplete="email"></label>
+    <label>Your review<textarea name="review" required minlength="20" placeholder="What did you love about your stay?"></textarea></label>
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree my first name, city and review may be shown on the Ambiente Oasis website.</label>
+    <button class="btn" type="submit">Submit review</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+  <p class="back"><a href="/">&larr; Back to ambienteoasismx.com</a></p>
+</main>
+<script>
+const CONFIG={inquiryEmail:"ambienteoasis@gmail.com",web3formsKeys:["17216824-5bee-43f8-be04-c94f385de8ad","eac7554e-5d46-4bf6-93a8-d56badc6202f"]};
+const f=document.getElementById('rvForm'),msg=document.getElementById('msg');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.className='msg';
+  if(!f.checkValidity()){f.reportValidity();return}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+  const data=Object.fromEntries(new FormData(f));
+  if(data.botcheck)return;delete data.botcheck;
+  data.from_name='Ambiente Oasis website (QR review)';data.replyto=data.email;
+  data.subject=`New guest review: ${data.rating} stars from ${data.name} (${data.unit}, ${data.stay_month})`;
+  try{
+    const send=key=>fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,access_key:key})}).then(async r=>{const j=await r.json().catch(()=>({}));return r.ok&&j.success!==false&&j.success!=='false'});
+    const res=await Promise.all(CONFIG.web3formsKeys.map(k=>send(k).catch(()=>false)));
+    if(!res.some(Boolean))throw 0;
+    f.reset();msg.textContent="Thank you so much! Your review will appear on our site once it's approved.";msg.className='msg ok';
+  }catch(_){
+    msg.innerHTML=`Something went wrong. Please email your review to <a href="mailto:${CONFIG.inquiryEmail}">${CONFIG.inquiryEmail}</a>.`;msg.className='msg err';
+  }
+  btn.disabled=false;btn.textContent='Submit review';
+});
+</script>
+</body>
+</html>
