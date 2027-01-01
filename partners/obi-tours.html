@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obi Tours® &amp; Transports · Local Partner · Ambiente Oasis</title>
+<meta name="description" content="Obi Tours is a veteran-owned, locally operated private tour and transportation company in Puerto Vallarta, recommended by Ambiente Oasis.">
+<meta property="og:title" content="Obi Tours · Local Partner of Ambiente Oasis">
+<meta property="og:description" content="Private airport transfers, tours and cultural experiences in Puerto Vallarta and Riviera Nayarit.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f4eee4;--sand-2:#ebe2d3;--ink:#2a2620;--muted:#6f665a;--palm:#2f4a3a;--palm-2:#3d5e4a;--terracotta:#b8673f;--line:rgba(42,38,32,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sand);color:var(--ink);font:300 18px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.bar{position:sticky;top:0;z-index:20;background:rgba(244,238,228,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{font:600 25px/1 var(--serif);text-decoration:none}.logo span{font-style:italic;font-weight:500}
+.bar nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.bar nav a{font:400 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.bar nav a.on{color:var(--terracotta)}
+.btn{display:inline-flex;padding:13px 22px;border-radius:999px;background:var(--palm);color:#fff!important;text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.btn:hover{background:var(--palm-2)}
+@media(max-width:720px){.bar .wrap{height:auto;padding-top:14px;padding-bottom:14px;flex-direction:column;align-items:flex-start;gap:12px}.bar nav{gap:16px}.bar nav .btn{display:none}}
+.head{padding:80px 0 40px}
+.head h1{font-size:clamp(44px,6vw,76px);margin:14px 0 16px}.head h1 em{font-style:italic}
+.head p{color:var(--muted);max-width:640px}
+.partners{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:30px;padding-bottom:70px}
+.partner{background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 32px;display:flex;flex-direction:column;gap:12px}
+.partner .tag{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)}
+.partner h3{font-size:34px}
+.partner p{color:var(--muted);font-size:16px}
+.partners{grid-template-columns:repeat(auto-fill,minmax(300px,380px))}
+.pcard{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.25s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.12)}
+.pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#000}
+.pcard .pbody{padding:24px 28px 28px;display:flex;flex-direction:column;gap:8px}
+.pcard .tag{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta)}
+.pcard h3{font-size:32px}.pcard p{color:var(--muted);font-size:16px}
+.pcard .more{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--palm);margin-top:6px}
+.join{background:var(--palm);color:#f4eee4;padding:70px 0}
+.join h2{font-size:44px;margin-bottom:12px}
+.join p{opacity:.85;max-width:620px;margin-bottom:24px}
+.join .btn{background:#f4eee4;color:var(--ink)!important}
+.join .btn:hover{background:#fff}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.crumb{padding-top:40px;font:400 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}.crumb a{text-decoration:none;color:var(--muted)}.crumb a:hover{color:var(--terracotta)}
+.about{padding-bottom:40px}.about p{margin-bottom:20px;max-width:760px}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding:20px 0 50px}
+.gal a{display:block;overflow:hidden;border-radius:4px;background:#000}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:.4s}
+.gal a:hover img{transform:scale(1.03)}
+.gal a.logo-tile{grid-column:span 3}.gal a.logo-tile img{aspect-ratio:4/3;object-fit:contain}
+.gal a.w{grid-column:span 3}.gal a.t{grid-column:span 2}
+.visit{padding:10px 0 80px}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr}.gal a.logo-tile,.gal a.w,.gal a.t{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a href="/" class="logo">Ambiente <span>Oasis</span></a>
+  <nav>
+    <a href="/#villas">The Villas</a>
+    <a href="/partnerships" class="on">Partners</a>
+    <a href="/blog">Blog</a>
+    <a href="/#book" class="btn">Book direct · 10% off</a>
+  </nav>
+</div></div>
+
+<div class="wrap crumb"><a href="/partnerships">&larr; All local partners</a></div>
+
+<header class="head"><div class="wrap">
+  <div class="eyebrow">Local partner · Tours &amp; transportation</div>
+  <h1>Obi Tours&reg; <em>&amp; Transports</em></h1>
+</div></header>
+
+<section class="wrap about">
+  <h2 style="font-size:34px;margin-bottom:14px">About Obi Tours&reg; &amp; Transports</h2>
+  <p>Obi Tours&reg; is a veteran-owned, locally operated private tour and transportation company based in Puerto Vallarta, Mexico. We offer private airport transfers, personalized tours and cultural experiences throughout Puerto Vallarta and Riviera Nayarit. Our bilingual team and federally certified guides help guests discover the region at their own pace, from the sculptures along the Malec&oacute;n to the colorful streets of Sayulita.</p>
+</section>
+
+<section class="wrap">
+  <div class="gal">
+    <a class="logo-tile" href="https://www.obitours.com" target="_blank" rel="noopener"><img src="/images/partners/obi-tours-logo.jpg" alt="Obi Tours logo, obitours.com" loading="lazy"></a>
+    <a class="w" href="https://www.obitours.com" target="_blank" rel="noopener"><img src="/images/partners/obi-malecon.jpg" alt="Obi Tours guide showing guests the Malec&oacute;n in Puerto Vallarta at sunset" loading="lazy"></a>
+    <a class="t" href="https://www.obitours.com" target="_blank" rel="noopener"><img src="/images/partners/obi-gardens.jpg" alt="Obi Tours guide with guests in tropical gardens" loading="lazy"></a>
+    <a class="t" href="https://www.obitours.com" target="_blank" rel="noopener"><img src="/images/partners/obi-sayulita.jpg" alt="Obi Tours guide with guests in Sayulita" loading="lazy"></a>
+    <a class="t" href="https://www.obitours.com" target="_blank" rel="noopener"><img src="/images/partners/obi-transfer.jpg" alt="Obi Tours private airport transfer van at sunset" loading="lazy"></a>
+  </div>
+  <div class="visit"><a class="btn" href="https://www.obitours.com" target="_blank" rel="noopener">Visit obitours.com &rarr;</a></div>
+</section>
+
+<footer><div class="wrap">
+  <div>&copy; <span id="yr"></span> Ambiente Oasis · Bucer&iacute;as, Nayarit, Mexico</div>
+  <div><a href="/">Home</a> · <a href="/partnerships">Local partners</a> · <a href="/blog">Travel blog</a></div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
